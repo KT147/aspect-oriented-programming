@@ -3,12 +3,35 @@ package com.example.aspect_oriented_programming.dao;
 import com.example.aspect_oriented_programming.Account;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Repository
 public class AccountDAOImpl implements AccountDAO{
 
 	private String name;
 	private String serviceCode;
 
+
+	@Override
+	public List<Account> findAccounts() {
+		return findAccounts(false);
+	}
+
+	@Override
+	public List<Account> findAccounts(boolean tripWire) {
+		if (tripWire) {
+			throw new RuntimeException("No soup for you");
+		}
+		List<Account> myAccounts = new ArrayList<>();
+		Account account1 = new Account("a", "1");
+		Account account2 = new Account("b", "2");
+		Account account3 = new Account("c", "3");
+		myAccounts.add(account1);
+		myAccounts.add(account2);
+		myAccounts.add(account3);
+		return myAccounts;
+	}
 
 	@Override
 	public void addAccount(Account account, boolean vipFlag) {
